@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>十週間の答案 ── 解答用紙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&family=Dela+Gothic+One&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--nv:#24305E;--or:#FF8A3D;--or2:#E5672A;--yl:#FFD84A;--cr:#FFFBEF;--bl:#4FA3F7;--gr:#2FA866;--rd:#E8505B}
+body{margin:0;background:#EAF4FF;color:var(--nv);font-family:'M PLUS Rounded 1c',sans-serif;min-height:100vh}
+header{position:sticky;top:0;background:var(--nv);color:#fff;padding:10px 14px 8px;z-index:5;border-bottom:4px solid var(--or)}
+header .t{font-family:'Dela Gothic One';font-size:18px;letter-spacing:.06em}
+header .k{font-size:10px;letter-spacing:.3em;color:var(--yl);font-weight:900}
+nav{display:flex;gap:5px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+nav button{flex:0 0 auto;min-width:40px;padding:6px 8px;background:#3A467A;color:#C9D1F0;border:2px solid #3A467A;border-radius:8px;font:900 13px 'M PLUS Rounded 1c'}
+nav button.open{background:#fff;color:var(--nv);border-color:#fff}
+nav button.on{background:var(--yl);color:var(--nv);border-color:var(--yl)}
+nav button.done::after{content:"✓";margin-left:2px;color:var(--gr)}
+main{padding:16px 14px 70px;max-width:520px;margin:0 auto}
+h2{font-weight:900;font-size:22px;margin:2px 0 4px}
+h2 small{display:block;font-family:'M PLUS Rounded 1c';font-weight:900;font-size:12px;color:var(--or2);letter-spacing:.2em}
+.lead{font-size:14px;font-weight:800;line-height:1.7;margin:0 0 10px}
+.rules{background:#fff;border:2px solid var(--nv);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;line-height:1.9;margin:0 0 14px}
+.rules div::before{content:'✓ ';color:var(--gr)}
+.box{background:#fff;border:3px solid var(--nv);border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 4px 0 rgba(36,48,94,.15)}
+.box .h{display:inline-block;background:var(--nv);color:#fff;font-size:11px;font-weight:900;letter-spacing:.15em;padding:2px 10px;border-radius:20px;margin-bottom:8px}
+.box.tool .h{background:var(--or)}
+.box.card{background:var(--yl)}
+.ex{font-size:18px;font-weight:900;line-height:1.8;font-variant-numeric:tabular-nums}
+.ex small{display:block;font-size:13px;line-height:1.7;font-weight:800}
+.ex .st{color:var(--bl);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #C9D3E3;padding:4px 6px;text-align:right}
+th{background:#F2F5FB;text-align:center}
+td:first-child{text-align:left}
+td.today{background:#FFF6D0}
+.info{font-size:14px;font-weight:800;line-height:1.8}
+.q{background:#fff;border:2px solid #C9D3E3;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.q .no{font-size:11px;font-weight:900;color:var(--or2);letter-spacing:.2em}
+.q .p{font-family:'Dela Gothic One';font-size:26px;margin:2px 0 8px;font-variant-numeric:tabular-nums;min-height:36px}
+.q .p.word{font-family:'M PLUS Rounded 1c';font-weight:800;font-size:15px;line-height:1.7}
+.q .p.gone{color:#AAB;font-size:15px;font-family:'M PLUS Rounded 1c';display:flex;align-items:center}
+input,select{width:100%;padding:10px;font:900 20px 'M PLUS Rounded 1c';background:#fff;color:var(--nv);border:2px solid var(--nv);border-radius:10px;font-variant-numeric:tabular-nums}
+input:focus{outline:none;border-color:var(--or)}
+.q .unit{font-size:12px;font-weight:800;color:#6A7594;margin-top:3px}
+.tbar{height:6px;background:#DDE3EE;border-radius:3px;overflow:hidden;margin:0 0 6px}
+.tbar i{display:block;height:100%;background:var(--or);width:100%}
+.btn{display:block;width:100%;padding:14px;margin-top:8px;background:var(--or);color:#fff;border:3px solid var(--nv);border-radius:12px;font:900 17px 'M PLUS Rounded 1c';letter-spacing:.1em;box-shadow:0 4px 0 var(--nv);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nv)}
+.btn.sub{background:#fff;color:var(--nv);font-size:14px;letter-spacing:.03em}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:6px}.row input{flex:1}.row button{flex:0 0 auto;width:auto;padding:0 14px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips button{padding:6px 12px;border:2px solid var(--nv);border-radius:20px;background:#fff;color:var(--nv);font:900 14px 'M PLUS Rounded 1c'}
+.chips button.on{background:var(--nv);color:#fff}
+.how{font-size:12px;font-weight:800;color:#6A7594;margin:2px 0 6px}
+.log{margin-top:8px;font-size:14px;font-weight:800;line-height:1.7;max-height:180px;overflow:auto;font-variant-numeric:tabular-nums}
+.log div{border-bottom:1px dashed #DDE3EE;padding:2px 0}
+.log .ng{color:var(--rd)}
+.log .ok b{color:var(--gr)}
+.msg{font-size:14px;font-weight:900;margin-top:8px;padding:8px 10px;border-radius:8px;background:#FFF0E6;color:var(--or2)}
+.res{text-align:center;padding:6px 0}
+.res .k{font-size:11px;font-weight:900;letter-spacing:.3em;color:var(--or2)}
+.res .n{font-family:'Dela Gothic One';font-size:60px;line-height:1.1}
+.res .n small{font-size:20px}
+.res .s{font-size:13px;font-weight:800}
+.ans{font-size:14px;font-weight:800;line-height:1.9;margin:10px 0;background:#fff;border-radius:10px;padding:8px 12px}
+.ans .ok{color:var(--gr)}.ans .ng{color:var(--rd)}
+.tip{border:3px solid var(--nv);border-radius:12px;padding:10px 12px;margin-top:12px;background:var(--yl);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.tip .k{font-size:11px;font-weight:900;letter-spacing:.2em}
+.tip .v{font-family:'Dela Gothic One';font-size:20px;margin:2px 0}
+.tip .d{font-size:13px;font-weight:800;line-height:1.6}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.sent{font-size:12px;font-weight:800;color:#6A7594;text-align:center;margin-top:8px}
+.lock{text-align:center;padding:24px 8px}
+.lock .big{font-family:'Dela Gothic One';font-size:26px;margin-bottom:6px}
+.lock p{font-weight:800;font-size:14px;line-height:1.7}
+.tips{margin-top:24px;border-top:2px dashed #C9D3E3;padding-top:12px}
+.tips .h{font-size:11px;font-weight:900;letter-spacing:.3em;color:var(--or2);margin-bottom:6px}
+.tips .it{font-size:13px;font-weight:800;line-height:1.8}
+.tips .it b{font-family:'Dela Gothic One';font-weight:400}
+.req{font-size:13px;font-weight:800;line-height:1.8;background:#F2F5FB;border-radius:8px;padding:8px 10px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">ANSWER SHEET</div>
+  <div class="t">十週間の答案</div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+
+<script>
+// 会場の答えを集める先（GoogleのGAS。ソースは 作業メモ/gas/）
+const GAS = 'https://script.google.com/macros/s/AKfycbzZuI5X3sIVUenp1kwnJluhGCz6f0cGWI5rbF8uhkgCbl8MBT7g1LJGpDwr33pd6O9e/exec'
+
+// ───────── 資料（この話の中だけのレート。今日＝4月25日） ─────────
+const RATES = [
+  ['ドル', 148, 152], ['ユーロ', 158, 164], ['ポンド', 186, 191], ['豪ドル', 96, 99], ['カナダドル', 107, 110],
+]
+const rateTable = () => `<table><tr><th>1通貨あたり</th><th>3月25日</th><th>4月25日（今日）</th></tr>
+  ${RATES.map(r => `<tr><td>1${r[0]}</td><td>${r[1]}円</td><td class="today">${r[2]}円</td></tr>`).join('')}</table>`
+const CITIES = [
+  ['ボストン', 1450, 420, 90, 'ドル'], ['ダブリン', 1200, 380, 70, 'ユーロ'], ['マンチェスター', 850, 300, 75, 'ポンド'],
+  ['メルボルン', 1700, 520, 160, '豪ドル'], ['バンクーバー', 1650, 450, 105, 'カナダドル'],
+]
+const cityTable = () => `<table><tr><th>都市</th><th>家賃</th><th>食費</th><th>交通費</th></tr>
+  ${CITIES.map(c => `<tr><td>${c[0]}</td><td>${c[1].toLocaleString()}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('')}</table>
+  <div class="how">単位：ボストン＝ドル、ダブリン＝ユーロ、マンチェスター＝ポンド、メルボルン＝豪ドル、バンクーバー＝カナダドル（すべて1か月）</div>`
+
+// ───────── 問題（答えは計算で確かめ済み）。tools＝この章で使える道具 ─────────
+const CH = {
+  1: { title: '暗算', code: 'あんざん', lead: 'マサヒトと同じ条件で解きます。',
+    rules: ['問題は、10秒で消える', 'メモ・電卓は、使わない', '見たら、すぐ答える'], flash: 10,
+    qs: [{ p: '47 ＋ 38', a: 85 }, { p: '3847 ＋ 2968', a: 6815 }, { p: '58736 ＋ 47895', a: 106631 }],
+    tip: ['暗算まかせ', '途中を書かずに、頭の中だけで、一度で答える。'] },
+  2: { title: '見よう見まね', code: 'まね', lead: '決まりの説明はありません。例題の形をまねて答えます。',
+    rules: ['例題は、ずっと見られる', 'メモ・電卓は、使わない', '問題は3問'],
+    examples: ['2 ★ 3 ＝ 7', '3 ★ 4 ＝ 13', '5 ★ 2 ＝ 11', '4 ★ 6 ＝ 25'],
+    qs: [{ p: '6 ★ 7', a: 43 }, { p: '9 ★ 8', a: 73 }, { p: '38 ★ 65', a: 2471 }],
+    tip: ['例を見て、まねる', '決まりを教わらなくても、例題をいくつか見て、同じ形で答える。'] },
+  3: { title: '余白', code: 'よはく', lead: '途中の式は、配った紙に書きます。スマホには答えだけ。',
+    rules: ['途中の式は、紙に書く', 'スマホには、答えだけ打つ', '問題は2問'],
+    worked: { p: 'パン1個150円を2個と、牛乳1本120円を買った。500円出したら、おつりはいくら？', steps: ['150 × 2 ＝ 300', '300 ＋ 120 ＝ 420', '500 − 420 ＝ 80'], a: '80円' },
+    qs: [{ p: 'ノート1冊120円を3冊と、ペン1本85円を2本買った。1000円出したら、おつりはいくら？', a: 470, unit: '円', word: true },
+      { p: '4人で旅行に行く。交通費は1人2,350円。宿代は4人分で18,600円を等分する。昼食は1人1,280円。1人いくら？', a: 8280, unit: '円', word: true }],
+    tip: ['途中の式を、書く', '答えの前に、途中の式を一行ずつ書く。どこでずれたかも見つけられる。'] },
+  4: { title: '教科書', code: 'しりょう', lead: '資料（レート表）を見ながら解きます。電卓はまだ使いません。',
+    rules: ['「今日」の行を使う', '途中の式は、紙に書いてよい', '問題は3問'], tools: ['doc'],
+    qs: [{ p: '留学先の生活費は1日30ドル。4週間（28日）で何円？', a: 127680, unit: '円', word: true },
+      { p: '寮費は月600ユーロ。3か月で何円？', a: 295200, unit: '円', word: true },
+      { p: '航空券は1,286ドル。何円？', a: 195472, unit: '円', word: true }],
+    tip: ['資料を引く', '知らないことは、その場で資料を見る。どの行を使うかも大事。'] },
+  5: { title: '電卓', code: 'でんたく', lead: '電卓を使えます。ただし、決まった書き方でしか動きません。',
+    rules: ['数字は半角、カンマなし', '記号は + - * / のどれか', '1回に計算できるのは1つだけ'], tools: ['doc', 'calc'],
+    qs: [{ p: '航空券は1,286ドル。何円？', a: 195472, unit: '円', word: true },
+      { p: '教科書を4冊買う。1冊85ユーロ。何円？', a: 55760, unit: '円', word: true },
+      { p: '航空券（1,286ドル）と教科書（4冊で340ユーロ）。あわせて何円？', a: 251232, unit: '円', word: true }],
+    tip: ['電卓に、決まった形で頼む', '道具は、決まった書き方で頼めば、正確に答えてくれる。'] },
+  6: { title: '確かめながら', code: 'ためす', lead: '一回では解けません。見当をつけて電卓で試し、結果を見て直します。',
+    rules: ['電卓は何回使ってもよい', '試した記録が、下に残る', '答えは、ぴったりの数'], tools: ['doc', 'calc'], log: true,
+    qs: [{ p: '□ × □ ＝ 1,522,756。□は？', a: 1234, word: true },
+      { p: '1泊89ドルのホテル。予算20万円で、何泊までできる？', a: 14, unit: '泊', word: true },
+      { p: '□ × □ × □ ＝ 2,197,000。□は？', a: 130, word: true }],
+    tip: ['考える→確かめる→直す', '結果を見て、次の手を決める。'] },
+  7: { title: 'レポート', code: 'みなおし', lead: '1問ではなく、課題まるごと。やることを決めて、1つずつ片づけます。',
+    rules: ['資料・電卓は使ってよい', '「見直し」を押すと、ずれている数の個数がわかる', '見直しは2回まで'], tools: ['doc', 'calc'], review: 2,
+    task: '課題：留学1年の予算を立てなさい。<br>・航空券：往復1,286ドル<br>・寮費：月600ユーロ、10か月<br>・生活費：1日30ドル、300日<br>・保険：1年84,000円',
+    qs: [{ p: '寮費は何円？', a: 984000, unit: '円', word: true },
+      { p: '生活費は何円？', a: 1368000, unit: '円', word: true },
+      { p: '予算の合計は何円？（航空券・寮費・生活費・保険）', a: 2631472, unit: '円', word: true }],
+    tip: ['最後まで自分で進める', 'やることを決めて、片づけて、見直す。'] },
+  8: { title: 'グループ課題', code: 'ぶんたん', lead: '5都市の1か月の費用（家賃＋食費＋交通費）を円にして比べます。まわりの人と分けて計算してください。',
+    rules: ['となりの人と、都市を分ける', '計算した人とは別の人が、確かめる', '問題は2問'], tools: ['doc', 'calc'], cities: true,
+    qs: [{ p: 'いちばん安い都市の、1か月の費用は何円？', a: 233975, unit: '円', word: true },
+      { p: 'いちばん高い都市の、1か月の費用は何円？', a: 297920, unit: '円', word: true }],
+    tip: ['分担する', '役割を分けて、たがいに確かめる。'] },
+  9: { title: '道具箱', code: 'どうぐばこ', lead: '道具箱を使います。どの道具も「選ぶ → 入れる → 結果」の同じ形です。',
+    rules: ['道具：レート・電卓・日数・時差', '使い方は、どれも同じ', '問題は3問'], tools: ['box'],
+    qs: [{ p: '9月1日に出発、翌年6月30日に帰国。滞在は何日？（出発の日と帰る日も数える）', a: 304, unit: '日', word: true },
+      { p: 'マンチェスターの生活費は1日25ポンド。滞在中ぜんぶで何円？', a: 1451600, unit: '円', word: true },
+      { p: '12月、マンチェスターの朝9時の授業。日本時間では何時？', a: 18, unit: '時（数字だけ。例：15）', word: true }],
+    tip: ['使い方がそろう', 'どの道具も、同じ形で頼める。'] },
+  10: { title: '他大学と協力', code: 'めいし', lead: '3つの大学で、合同発表会の費用を分けます。あなたが知っているのは一部だけ。まわりの人に頼んで、足りない情報を集めてください。',
+    rules: ['自分の名刺を見せ合う', '足りない情報は、依頼票の形で頼む', '問題は2問'], tools: ['box'], roles: true,
+    qs: [{ p: '合同発表会の費用は、ぜんぶで何円？', a: 586800, unit: '円', word: true },
+      { p: 'あなたの大学が払うのは何円？', a: 195600, unit: '円', word: true }],
+    tip: ['名刺と依頼票', '知らない相手とも、決まった形で頼み合う。'] },
+  11: { title: '期末試験', code: 'きまつ', lead: '最終問題。会場の全員で、1問に挑みます。だれと相談してもかまいません。',
+    rules: ['道具箱・資料・紙、なんでも使ってよい', '分けて、確かめて、まとめる', '問題は1問'], tools: ['box'],
+    task: '期末試験：マンチェスター留学1年の自己負担を求めよ。<br>・9月1日出発、翌年6月30日帰国<br>・寮費：月650ポンド、10か月<br>・生活費：1日25ポンド（滞在した日数ぶん。出発の日と帰る日も数える）<br>・航空券：往復1,286ドル<br>・保険：1年84,000円<br>・奨学金：月80,000円、10か月（費用から引く）',
+    qs: [{ p: '自己負担は何円？', a: 2172572, unit: '円', word: true }],
+    tip: ['ぜんぶ使う', 'ここまでの工夫を、1問にぜんぶ入れる。'] },
+}
+
+// 第10章の役（端末ごとに1つ。人によって知っている情報がちがう）
+const ROLES = {
+  A: { uni: 'A大学（マンチェスター大学）', card: '会場のことなら、わかります', info: '会場費は <b>2,400ドル</b>。' },
+  B: { uni: 'B大学', card: '機材と印刷のことなら、わかります', info: '機材費は <b>180,000円</b>。印刷費は <b>42,000円</b>。' },
+  C: { uni: 'C大学', card: '参加者のことなら、わかります', info: '参加者は3大学で <b>24人</b>。どの大学も <b>8人</b>ずつ。費用は人数で割る。' },
+}
+
+// ───────── 道具 ─────────
+// 電卓：「数 記号 数」だけ。カンマ・全角・×÷・2回以上の計算はエラー（決まった形で頼む）
+function calc(src) {
+  const m = String(src).match(/^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)\s*$/)
+  if (!m) return { ng: '書き方がちがいます。例：1286 * 152（半角・カンマなし・記号は + - * /・計算は1回ずつ）' }
+  const a = +m[1], b = +m[3]
+  const v = m[2] === '+' ? a + b : m[2] === '-' ? a - b : m[2] === '*' ? a * b : b === 0 ? NaN : a / b
+  if (!isFinite(v)) return { ng: '0では割れません' }
+  return { ok: Number.isInteger(v) ? String(v) : String(Math.round(v * 10000) / 10000) }
+}
+const TZ = { ボストン: -14, ダブリン: -9, マンチェスター: -9, メルボルン: 2, バンクーバー: -17 }
+// 道具箱：どの道具も「選ぶ → 入れる → 結果」の同じ形
+const BOX = {
+  レート: { how: '通貨の名前を入れる（例：ドル）', run: x => { const r = RATES.find(r => r[0] === x.trim()); return r ? { ok: `1${r[0]}＝${r[2]}円（今日）` } : { ng: `わかる通貨：${RATES.map(r => r[0]).join('・')}` } } },
+  電卓: { how: '式を1つ入れる（例：1286 * 152）', run: calc },
+  日数: { how: '「出発日 帰る日」を入れる（例：9/1 6/30）。両方の日も数える', run: x => {
+    const m = x.trim().match(/^(\d{1,2})\/(\d{1,2})\s+(\d{1,2})\/(\d{1,2})$/)
+    if (!m) return { ng: '書き方：9/1 6/30（月/日 を2つ、空白で区切る）' }
+    const a = new Date(2027, m[1] - 1, +m[2]); let b = new Date(2027, m[3] - 1, +m[4])
+    if (b < a) b = new Date(2028, m[3] - 1, +m[4])
+    return { ok: `${Math.round((b - a) / 864e5) + 1}日（${m[1]}/${m[2]}〜${b.getFullYear() > 2027 ? '翌年' : ''}${m[3]}/${m[4]}）` } } },
+  時差: { how: '都市の名前を入れる（例：ボストン）。冬の時差を答える', run: x => {
+    const h = TZ[x.trim()]
+    return h === undefined ? { ng: `わかる都市：${Object.keys(TZ).join('・')}` } : { ok: `${x.trim()}は、日本より${Math.abs(h)}時間${h < 0 ? 'おそい' : 'はやい'}（冬）` } } },
+}
+
+// ───────── この端末の記録 ─────────
+const KEY = 'jusshukan-sheet2'
+const st = JSON.parse(localStorage.getItem(KEY) || '{}')
+st.id = st.id || Math.random().toString(36).slice(2, 10)
+st.done = st.done || {}; st.open = st.open || {}; st.log = st.log || {}; st.rev = st.rev || {}
+st.role = st.role || 'ABC'[Math.floor(Math.random() * 3)]
+const save = () => localStorage.setItem(KEY, JSON.stringify(st))
+save()
+
+let cur = Number(new URLSearchParams(location.search).get('ch')) || st.cur || 1
+let tool = 'レート'
+const main = document.getElementById('main')
+const nav = document.getElementById('nav')
+
+const num = v => Number(String(v).replace(/[０-９]/g, d => '０１２３４５６７８９'.indexOf(d)).replace(/[,，、\s円日泊時]/g, ''))
+const kana = s => String(s).trim().replace(/[ァ-ン]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60))
+const label = k => (k == 11 ? '期末' : `${k}章`)
+
+function drawNav() {
+  nav.innerHTML = Object.keys(CH).map(k =>
+    `<button class="${+k === cur ? 'on' : ''} ${st.open[k] ? 'open' : ''} ${st.done[k] ? 'done' : ''}" data-k="${k}">${label(k)}</button>`).join('')
+  nav.querySelectorAll('button').forEach(b => (b.onclick = () => { cur = +b.dataset.k; st.cur = cur; save(); draw() }))
+  nav.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' })
+}
+
+const head = (c, k) => `<h2><small>${k == 11 ? 'FINAL STAGE' : `CHAPTER ${k}`}</small>${c.title}</h2><p class="lead">${c.lead}</p><div class="rules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>`
+
+// 合言葉で章を開く（投影の「解く時間」の画面に出る）
+function drawLock(k) {
+  main.innerHTML = `<div class="lock"><div class="big">${label(k)}　${CH[k].title}</div>
+    <p>投影の画面に出ている<br>「合言葉」を入れてください。</p>
+    <div class="row"><input id="code" placeholder="合言葉" autocomplete="off"><button class="btn" id="go">開く</button></div>
+    <div id="m"></div></div>` + tipsList()
+  const go = () => {
+    if (kana(document.getElementById('code').value) === CH[k].code) { st.open[k] = true; save(); draw() }
+    else document.getElementById('m').innerHTML = '<div class="msg">合言葉がちがいます</div>'
+  }
+  document.getElementById('go').onclick = go
+  document.getElementById('code').onkeydown = e => e.key === 'Enter' && go()
+}
+
+function toolsHtml(c, k) {
+  let h = ''
+  if (c.roles) {
+    const r = ROLES[st.role]
+    h += `<div class="box card"><div class="h">あなたの名刺</div><div class="info">${r.uni}<br>「${r.card}」</div></div>
+      <div class="box"><div class="h">あなただけが知っている情報</div><div class="info">${r.info}</div>
+      <div class="req">依頼票の書き方（声に出して頼む）<br>「〇〇大学さんへ。知りたいこと：＿＿＿。わたしが渡せる情報：＿＿＿。」</div></div>`
+  }
+  if (c.task) h += `<div class="box"><div class="h">${k == 11 ? '問題' : '課題'}</div><div class="info">${c.task}</div></div>`
+  if (c.cities) h += `<div class="box"><div class="h">5都市の1か月の費用</div>${cityTable()}</div>`
+  if ((c.tools || []).includes('doc')) h += `<div class="box"><div class="h">資料：レート表</div>${rateTable()}</div>`
+  if ((c.tools || []).includes('calc')) h += `<div class="box tool"><div class="h">電卓（借りもの）</div>
+    <div class="how">書き方：<b>1286 * 152</b>　（半角・カンマなし・記号は + - * /・計算は1回ずつ）</div>
+    <div class="row"><input id="cin" autocomplete="off" inputmode="text" placeholder="例：1286 * 152"><button class="btn" id="crun">＝</button></div>
+    <div class="log" id="clog"></div></div>`
+  if ((c.tools || []).includes('box')) h += `<div class="box tool"><div class="h">道具箱</div>
+    <div class="chips">${Object.keys(BOX).map(n => `<button data-t="${n}" class="${n === tool ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="how" id="bhow">${BOX[tool].how}</div>
+    <div class="row"><input id="cin" autocomplete="off" placeholder="入れる"><button class="btn" id="crun">実行</button></div>
+    <div class="log" id="clog"></div></div>`
+  return h
+}
+
+function wireTools(c, k) {
+  const inp = document.getElementById('cin')
+  if (!inp) return
+  const box = (c.tools || []).includes('box')
+  const log = st.log[k] = st.log[k] || []
+  const drawLog = () => {
+    const el = document.getElementById('clog')
+    const list = c.log || box ? log : log.slice(-3)
+    el.innerHTML = (c.log && log.length ? `<div><b>試した記録（${log.length}回）</b></div>` : '') +
+      list.slice().reverse().map(e => `<div class="${e.ng ? 'ng' : 'ok'}">${box ? `［${e.t}］` : ''}${esc(e.in)}　→　${e.ng ? esc(e.ng) : `<b>${esc(e.ok)}</b>`}</div>`).join('')
+  }
+  const run = () => {
+    if (!inp.value.trim()) return
+    const r = box ? BOX[tool].run(inp.value) : calc(inp.value)
+    log.push({ t: tool, in: inp.value, ...r }); save(); drawLog()
+    if (r.ok) inp.value = ''
+  }
+  document.getElementById('crun').onclick = run
+  inp.onkeydown = e => e.key === 'Enter' && run()
+  document.querySelectorAll('.chips button').forEach(b => (b.onclick = () => {
+    tool = b.dataset.t
+    document.querySelectorAll('.chips button').forEach(x => x.classList.toggle('on', x === b))
+    document.getElementById('bhow').textContent = BOX[tool].how
+    inp.focus()
+  }))
+  drawLog()
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+function draw() {
+  drawNav()
+  const c = CH[cur]
+  if (!st.open[cur]) return drawLock(cur)
+  if (st.done[cur]) return drawResult(cur)
+  if (c.flash) return drawFlashStart(c)
+  let h = head(c, cur)
+  if (c.examples) h += `<div class="box"><div class="h">例題（先輩の答案）</div><div class="ex">${c.examples.join('<br>')}</div></div>`
+  if (c.worked) h += `<div class="box"><div class="h">例題（途中の式つき）</div><div class="ex"><small>${c.worked.p}</small><span class="st">${c.worked.steps.join('<br>')}</span><br>答え ${c.worked.a}</div></div>`
+  h += toolsHtml(c, cur)
+  const saved = st.draft?.[cur] || []
+  h += c.qs.map((q, n) => `<div class="q"><div class="no">問${n + 1}</div><div class="p ${q.word ? 'word' : ''}">${q.p}${q.word ? '' : ' ＝ ？'}</div>
+    <input inputmode="numeric" autocomplete="off" id="a${n}" placeholder="答え" value="${esc(saved[n] || '')}">${q.unit ? `<div class="unit">単位：${q.unit}（数字だけでよい）</div>` : ''}</div>`).join('')
+  if (c.review) h += `<button class="btn sub" id="rev">見直し（のこり ${c.review - (st.rev[cur] || 0)} 回）</button><div id="revm"></div>`
+  h += `<button class="btn" id="send">答えを送る</button>`
+  h += tipsList()
+  main.innerHTML = h
+  wireTools(c, cur)
+  const vals = () => c.qs.map((q, n) => document.getElementById('a' + n).value)
+  c.qs.forEach((q, n) => (document.getElementById('a' + n).oninput = () => { (st.draft = st.draft || {})[cur] = vals(); save() }))
+  if (c.review) document.getElementById('rev').onclick = () => {
+    const used = st.rev[cur] || 0
+    if (used >= c.review) return
+    const ans = vals()
+    if (ans.some(a => a.trim() === '')) { document.getElementById('revm').innerHTML = '<div class="msg">ぜんぶ埋めてから、見直してください</div>'; return }
+    st.rev[cur] = used + 1; save()
+    const bad = c.qs.filter((q, n) => num(ans[n]) !== q.a).length
+    document.getElementById('rev').textContent = `見直し（のこり ${c.review - st.rev[cur]} 回）`
+    document.getElementById('revm').innerHTML = `<div class="msg">${bad ? `${c.qs.length}つのうち、<b>${bad}つ</b>ずれています（どれかは教えません）` : 'ぜんぶ合っています。送ってOK！'}</div>`
+  }
+  document.getElementById('send').onclick = () => {
+    const ans = vals()
+    if (ans.some(a => a.trim() === '') && !confirm('空欄があります。このまま送りますか？')) return
+    finish(cur, ans)
+  }
+}
+
+// 第1章：1問ずつ、10秒で消える
+function drawFlashStart(c) {
+  main.innerHTML = head(c, cur) + `<button class="btn" id="go">挑戦する</button>` + tipsList()
+  document.getElementById('go').onclick = () => flash(c, 0, [])
+}
+function flash(c, n, ans) {
+  const q = c.qs[n]
+  main.innerHTML = `<h2><small>CHAPTER ${cur}</small>${c.title}</h2>
+    <div class="q"><div class="no">問${n + 1} ／ ${c.qs.length}</div><div class="tbar"><i id="bar"></i></div>
+    <div class="p" id="p">${q.p} ＝ ？</div>
+    <input inputmode="numeric" autocomplete="off" id="a" placeholder="答え"></div>
+    <button class="btn" id="nx">${n + 1 < c.qs.length ? '次へ' : '答えを送る'}</button>`
+  const bar = document.getElementById('bar'), p = document.getElementById('p'), inp = document.getElementById('a')
+  inp.focus()
+  const t0 = Date.now(), ms = c.flash * 1000
+  const iv = setInterval(() => {
+    const k = Math.max(0, 1 - (Date.now() - t0) / ms)
+    bar.style.width = k * 100 + '%'
+    if (k === 0) { clearInterval(iv); p.className = 'p gone'; p.textContent = '（問題は消えました）' }
+  }, 50)
+  document.getElementById('nx').onclick = () => {
+    clearInterval(iv)
+    const next = [...ans, inp.value]
+    if (n + 1 < c.qs.length) flash(c, n + 1, next)
+    else finish(cur, next)
+  }
+}
+
+async function finish(k, ans) {
+  const c = CH[k]
+  const marks = c.qs.map((q, n) => num(ans[n]) === q.a)
+  st.done[k] = { ans, marks, correct: marks.filter(Boolean).length }
+  save()
+  // 会場の集計へ送る（GoogleのGAS。つながらないときは、送らずに続ける）
+  let sent = false
+  try {
+    const q = new URLSearchParams({ a: 'answer', ch: k, id: st.id, correct: st.done[k].correct, total: c.qs.length })
+    const r = await fetch(GAS + '?' + q, { cache: 'no-store' })
+    sent = r.ok && (await r.json()).ok === true
+  } catch {}
+  st.done[k].sent = sent
+  save()
+  draw()
+}
+
+function drawResult(k) {
+  const c = CH[k], d = st.done[k]
+  let h = `<h2><small>${k == 11 ? 'FINAL STAGE' : `CHAPTER ${k}`}</small>${c.title}</h2>
+    <div class="res"><div class="k">あなたの結果</div><div class="n">${d.correct}<small> ／ ${c.qs.length}問</small></div>
+    <div class="s">投影の画面で、会場の結果が出ます</div></div>
+    <div class="ans">${c.qs.map((q, n) => `問${n + 1}　${q.word ? '' : q.p + ' ＝ '}<b>${q.a.toLocaleString()}</b>${q.unit ? q.unit.replace(/（.*/, '') : ''}　<span class="${d.marks[n] ? 'ok' : 'ng'}">${d.marks[n] ? '○' : '× （あなた：' + esc(d.ans[n] || '空欄') + '）'}</span>`).join('<br>')}</div>
+    <div class="tip"><div class="k">工夫の札を 手に入れた！</div><div class="v">〈${c.tip[0]}〉</div><div class="d">${c.tip[1]}</div></div>
+    <div class="sent">${d.sent ? '会場の集計に送りました' : '会場の集計には送れていません（進行役が手で数えます）'}</div>`
+  h += tipsList()
+  main.innerHTML = h
+}
+
+function tipsList() {
+  const got = Object.keys(st.done).filter(k => CH[k])
+  if (!got.length) return ''
+  return `<div class="tips"><div class="h">手に入れた工夫の札</div>${got.map(k => `<div class="it"><b>〈${CH[k].tip[0]}〉</b>　${CH[k].tip[1]}</div>`).join('')}</div>`
+}
+
+draw()
+</script>
+</body>
+</html>
