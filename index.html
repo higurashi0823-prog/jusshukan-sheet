@@ -247,7 +247,7 @@ function drawLock(k) {
     else document.getElementById('m').innerHTML = '<div class="msg">合言葉がちがいます</div>'
   }
   document.getElementById('go').onclick = go
-  document.getElementById('code').onkeydown = e => e.key === 'Enter' && go()
+  document.getElementById('code').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) go() }
 }
 
 function toolsHtml(c, k) {
@@ -291,7 +291,7 @@ function wireTools(c, k) {
     if (r.ok) inp.value = ''
   }
   document.getElementById('crun').onclick = run
-  inp.onkeydown = e => e.key === 'Enter' && run()
+  inp.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) run() }
   document.querySelectorAll('.chips button').forEach(b => (b.onclick = () => {
     tool = b.dataset.t
     document.querySelectorAll('.chips button').forEach(x => x.classList.toggle('on', x === b))
