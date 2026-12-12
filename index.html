@@ -46,6 +46,10 @@ td.today{background:#FFF6D0}
 input,select{width:100%;padding:10px;font:900 20px 'M PLUS Rounded 1c';background:#fff;color:var(--nv);border:2px solid var(--nv);border-radius:10px;font-variant-numeric:tabular-nums}
 input:focus{outline:none;border-color:var(--or)}
 .q .unit{font-size:12px;font-weight:800;color:#6A7594;margin-top:3px}
+#timer{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--nv);color:#fff;border:3px solid var(--or);border-radius:30px;padding:6px 18px;font:900 18px 'M PLUS Rounded 1c';font-variant-numeric:tabular-nums;z-index:9;box-shadow:0 4px 0 rgba(0,0,0,.2);display:none}
+#timer.low{background:var(--rd);border-color:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.75}}
+.timeout{font-size:14px;font-weight:900;text-align:center;color:var(--rd);margin-top:4px}
 .tbar{height:6px;background:#DDE3EE;border-radius:3px;overflow:hidden;margin:0 0 6px}
 .tbar i{display:block;height:100%;background:var(--or);width:100%}
 .btn{display:block;width:100%;padding:14px;margin-top:8px;background:var(--or);color:#fff;border:3px solid var(--nv);border-radius:12px;font:900 17px 'M PLUS Rounded 1c';letter-spacing:.1em;box-shadow:0 4px 0 var(--nv);transition:transform .08s}
@@ -92,6 +96,7 @@ input:focus{outline:none;border-color:var(--or)}
   <nav id="nav"></nav>
 </header>
 <main id="main"></main>
+<div id="timer"></div>
 
 <script>
 // 会場の答えを集める先（GoogleのGAS。ソースは 作業メモ/gas/）
@@ -176,6 +181,10 @@ const CH = {
     tip: ['ぜんぶ使う', 'ここまでの工夫を、1問にぜんぶ入れる。'] },
 }
 
+// 制限時間（秒）。投影の「解く時間」と同じ。合言葉で章を開いた瞬間から、この端末で数える
+const SEC = { 1: 120, 2: 180, 3: 240, 4: 300, 5: 300, 6: 300, 7: 360, 8: 240, 9: 300, 10: 300, 11: 300 }
+const fmt = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`
+
 // 第10章の役（端末ごとに1つ。人によって知っている情報がちがう）
 const ROLES = {
   A: { uni: 'A大学（マンチェスター大学）', card: '会場のことなら、わかります', info: '会場費は <b>2,400ドル</b>。' },
@@ -213,7 +222,7 @@ const BOX = {
 const KEY = 'jusshukan-sheet2'
 const st = JSON.parse(localStorage.getItem(KEY) || '{}')
 st.id = st.id || Math.random().toString(36).slice(2, 10)
-st.done = st.done || {}; st.open = st.open || {}; st.log = st.log || {}; st.rev = st.rev || {}
+st.start = st.start || {}; st.done = st.done || {}; st.open = st.open || {}; st.log = st.log || {}; st.rev = st.rev || {}
 st.role = st.role || 'ABC'[Math.floor(Math.random() * 3)]
 const save = () => localStorage.setItem(KEY, JSON.stringify(st))
 save()
@@ -234,7 +243,7 @@ function drawNav() {
   nav.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' })
 }
 
-const head = (c, k) => `<h2><small>${k == 11 ? 'FINAL STAGE' : `CHAPTER ${k}`}</small>${c.title}</h2><p class="lead">${c.lead}</p><div class="rules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>`
+const head = (c, k) => `<h2><small>${k == 11 ? 'FINAL STAGE' : `CHAPTER ${k}`}</small>${c.title}</h2><p class="lead">${c.lead}</p><div class="rules">${c.rules.map(r => `<div>${r}</div>`).join('')}<div>制限時間 ${SEC[k] / 60}分（時間が来たら、入っている答えで自動で送られる）</div></div>`
 
 // 合言葉で章を開く（投影の「解く時間」の画面に出る）
 function drawLock(k) {
@@ -243,7 +252,7 @@ function drawLock(k) {
     <div class="row"><input id="code" placeholder="合言葉" autocomplete="off"><button class="btn" id="go">開く</button></div>
     <div id="m"></div></div>` + tipsList()
   const go = () => {
-    if (kana(document.getElementById('code').value) === CH[k].code) { st.open[k] = true; save(); draw() }
+    if (kana(document.getElementById('code').value) === CH[k].code) { st.open[k] = true; st.start[k] = Date.now(); save(); draw() }
     else document.getElementById('m').innerHTML = '<div class="msg">合言葉がちがいます</div>'
   }
   document.getElementById('go').onclick = go
@@ -344,6 +353,7 @@ function drawFlashStart(c) {
   main.innerHTML = head(c, cur) + `<button class="btn" id="go">挑戦する</button>` + tipsList()
   document.getElementById('go').onclick = () => flash(c, 0, [])
 }
+let flashIv = 0
 function flash(c, n, ans) {
   const q = c.qs[n]
   main.innerHTML = `<h2><small>CHAPTER ${cur}</small>${c.title}</h2>
@@ -352,9 +362,12 @@ function flash(c, n, ans) {
     <input inputmode="numeric" autocomplete="off" id="a" placeholder="答え"></div>
     <button class="btn" id="nx">${n + 1 < c.qs.length ? '次へ' : '答えを送る'}</button>`
   const bar = document.getElementById('bar'), p = document.getElementById('p'), inp = document.getElementById('a')
+  const keep = () => { const d = (st.draft = st.draft || {})[cur] = [...ans]; d[n] = inp.value; save() }
+  keep(); inp.oninput = keep
   inp.focus()
   const t0 = Date.now(), ms = c.flash * 1000
-  const iv = setInterval(() => {
+  clearInterval(flashIv)
+  const iv = flashIv = setInterval(() => {
     const k = Math.max(0, 1 - (Date.now() - t0) / ms)
     bar.style.width = k * 100 + '%'
     if (k === 0) { clearInterval(iv); p.className = 'p gone'; p.textContent = '（問題は消えました）' }
@@ -367,10 +380,12 @@ function flash(c, n, ans) {
   }
 }
 
-async function finish(k, ans) {
+async function finish(k, ans, timeout = false) {
   const c = CH[k]
+  if (st.done[k]) return
+  if (k === cur) clearInterval(flashIv)
   const marks = c.qs.map((q, n) => num(ans[n]) === q.a)
-  st.done[k] = { ans, marks, correct: marks.filter(Boolean).length }
+  st.done[k] = { ans, marks, correct: marks.filter(Boolean).length, timeout }
   save()
   // 会場の集計へ送る（GoogleのGAS。つながらないときは、送らずに続ける）
   let sent = false
@@ -388,7 +403,7 @@ function drawResult(k) {
   const c = CH[k], d = st.done[k]
   let h = `<h2><small>${k == 11 ? 'FINAL STAGE' : `CHAPTER ${k}`}</small>${c.title}</h2>
     <div class="res"><div class="k">あなたの結果</div><div class="n">${d.correct}<small> ／ ${c.qs.length}問</small></div>
-    <div class="s">投影の画面で、会場の結果が出ます</div></div>
+    <div class="s">投影の画面で、会場の結果が出ます</div>${d.timeout ? '<div class="timeout">時間切れ。入っていた答えで送りました</div>' : ''}</div>
     <div class="ans">${c.qs.map((q, n) => `問${n + 1}　${q.word ? '' : q.p + ' ＝ '}<b>${q.a.toLocaleString()}</b>${q.unit ? q.unit.replace(/（.*/, '') : ''}　<span class="${d.marks[n] ? 'ok' : 'ng'}">${d.marks[n] ? '○' : '× （あなた：' + esc(d.ans[n] || '空欄') + '）'}</span>`).join('<br>')}</div>
     <div class="tip"><div class="k">工夫の札を 手に入れた！</div><div class="v">〈${c.tip[0]}〉</div><div class="d">${c.tip[1]}</div></div>
     <div class="sent">${d.sent ? '会場の集計に送りました' : '会場の集計には送れていません（進行役が手で数えます）'}</div>`
@@ -402,7 +417,26 @@ function tipsList() {
   return `<div class="tips"><div class="h">手に入れた工夫の札</div>${got.map(k => `<div class="it"><b>〈${CH[k].tip[0]}〉</b>　${CH[k].tip[1]}</div>`).join('')}</div>`
 }
 
+// 制限時間：開いている章を1秒ごとに見て、時間が来たら入っている答えで送る（再読み込みしても戻らない）
+const timerEl = document.getElementById('timer')
+function tick() {
+  for (const k of Object.keys(CH)) {
+    if (!st.open[k] || st.done[k]) continue
+    if (!st.start[k]) { st.start[k] = Date.now(); save() } // 前から開いていた章は、いまから数える
+    if (Date.now() - st.start[k] >= SEC[k] * 1000) finish(+k, (st.draft && st.draft[k]) || [], true)
+  }
+  const k = cur
+  if (st.open[k] && !st.done[k] && st.start[k]) {
+    const left = Math.max(0, Math.ceil((st.start[k] + SEC[k] * 1000 - Date.now()) / 1000))
+    timerEl.textContent = `残り ${fmt(left)}`
+    timerEl.classList.toggle('low', left <= 30)
+    timerEl.style.display = 'block'
+  } else timerEl.style.display = 'none'
+}
+setInterval(tick, 500)
+
 draw()
+tick()
 </script>
 </body>
 </html>
