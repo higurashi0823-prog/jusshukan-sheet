@@ -46,6 +46,22 @@ td.today{background:#FFF6D0}
 input,select{width:100%;padding:10px;font:900 20px 'M PLUS Rounded 1c';background:#fff;color:var(--nv);border:2px solid var(--nv);border-radius:10px;font-variant-numeric:tabular-nums}
 input:focus{outline:none;border-color:var(--or)}
 .q .unit{font-size:12px;font-weight:800;color:#6A7594;margin-top:3px}
+.port{background:var(--nv);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.port b{color:var(--yl)}
+.shape{display:inline-block;width:24px;height:24px;line-height:22px;text-align:center;border:2px solid currentColor;border-radius:6px;font-size:14px;margin-right:4px;vertical-align:middle}
+.dev.off{background:#F2F4F8;box-shadow:none}
+.dev.off .h{background:#8A93AD}
+.unplug{font-size:13px;font-weight:800;color:#6A7594}
+.plugged{font-size:12px;font-weight:900;color:var(--gr);margin-bottom:6px}
+.adp{margin-top:8px}
+.adp .k{font-size:12px;font-weight:900;margin-bottom:6px}
+.adp .row button{flex:1;font-size:26px;padding:6px 0;background:#fff;color:var(--nv);border:3px solid var(--nv);border-radius:10px;box-shadow:none}
+.adp .row button.ng{background:#FDE3E5;border-color:var(--rd);color:var(--rd)}
+.adp .wait{height:10px;background:#DDE3EE;border-radius:5px;overflow:hidden;margin-top:6px}
+.adp .wait i{display:block;height:100%;width:0;background:var(--or);transition:width 2s linear}
+.usb{font-size:12px;font-weight:900;color:var(--gr);margin:-2px 0 8px}
+.chips button small{font-size:9px;margin-left:4px;color:var(--gr)}
+.chips button.on small{color:var(--yl)}
 #timer{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--nv);color:#fff;border:3px solid var(--or);border-radius:30px;padding:6px 18px;font:900 18px 'M PLUS Rounded 1c';font-variant-numeric:tabular-nums;z-index:9;box-shadow:0 4px 0 rgba(0,0,0,.2);display:none}
 #timer.low{background:var(--rd);border-color:#fff;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.75}}
@@ -152,23 +168,23 @@ const CH = {
       { p: '□ × □ × □ ＝ 2,197,000。□は？', a: 130, word: true }],
     tip: ['考える→確かめる→直す', '結果を見て、次の手を決める。'] },
   7: { title: 'レポート', code: 'みなおし', lead: '1問ではなく、課題まるごと。やることを決めて、1つずつ片づけます。',
-    rules: ['資料・電卓は使ってよい', '「見直し」を押すと、ずれている数の個数がわかる', '見直しは2回まで'], tools: ['doc', 'calc'], review: 2,
+    rules: ['道具（レート表・電卓）は、端子を差しかえてから使う', '「見直し」を押すと、ずれている数の個数がわかる', '見直しは2回まで'], tools: [], ports: ['レート', '電卓'], review: 2,
     task: '課題：留学1年の予算を立てなさい。<br>・航空券：往復1,286ドル<br>・寮費：月600ユーロ、10か月<br>・生活費：1日30ドル、300日<br>・保険：1年84,000円',
     qs: [{ p: '寮費は何円？', a: 984000, unit: '円', word: true },
       { p: '生活費は何円？', a: 1368000, unit: '円', word: true },
       { p: '予算の合計は何円？（航空券・寮費・生活費・保険）', a: 2631472, unit: '円', word: true }],
     tip: ['最後まで自分で進める', 'やることを決めて、片づけて、見直す。'] },
   8: { title: 'グループ課題', code: 'ぶんたん', lead: '5都市の1か月の費用（家賃＋食費＋交通費）を円にして比べます。まわりの人と分けて計算してください。',
-    rules: ['となりの人と、都市を分ける', '計算した人とは別の人が、確かめる', '問題は2問'], tools: ['doc', 'calc'], cities: true,
+    rules: ['となりの人と、都市を分ける', '道具（レート表・電卓・都市の表）は、端子を差しかえてから使う', '問題は2問'], tools: [], ports: ['レート', '電卓', '都市'],
     qs: [{ p: 'いちばん安い都市の、1か月の費用は何円？', a: 233975, unit: '円', word: true },
       { p: 'いちばん高い都市の、1か月の費用は何円？', a: 297920, unit: '円', word: true }],
     tip: ['分担する', '役割を分けて、たがいに確かめる。'] },
   9: { title: '道具箱', code: 'どうぐばこ', lead: '道具箱を使います。どの道具も「選ぶ → 入れる → 結果」の同じ形です。',
-    rules: ['道具：レート・電卓・日数・時差', '使い方は、どれも同じ', '問題は3問'], tools: ['box'],
+    rules: ['道具：レート・電卓・日数・時差', 'ぜんぶ端子がUSB-C。差しかえなしで使える', '問題は3問'], tools: ['box'],
     qs: [{ p: '9月1日に出発、翌年6月30日に帰国。滞在は何日？（出発の日と帰る日も数える）', a: 304, unit: '日', word: true },
       { p: 'マンチェスターの生活費は1日25ポンド。滞在中ぜんぶで何円？', a: 1451600, unit: '円', word: true },
       { p: '12月、マンチェスターの朝9時の授業。日本時間では何時？', a: 18, unit: '時（数字だけ。例：15）', word: true }],
-    tip: ['使い方がそろう', 'どの道具も、同じ形で頼める。'] },
+    tip: ['使い方がそろう', 'どの道具も、同じ端子（USB-C）で、同じ形で頼める。'] },
   10: { title: '他大学と協力', code: 'めいし', lead: '3つの大学で、合同発表会の費用を分けます。あなたが知っているのは一部だけ。まわりの人に頼んで、足りない情報を集めてください。',
     rules: ['自分の名刺を見せ合う', '足りない情報は、依頼票の形で頼む', '問題は2問'], tools: ['box'], roles: true,
     qs: [{ p: '合同発表会の費用は、ぜんぶで何円？', a: 586800, unit: '円', word: true },
@@ -218,11 +234,22 @@ const BOX = {
     return h === undefined ? { ng: `わかる都市：${Object.keys(TZ).join('・')}` } : { ok: `${x.trim()}は、日本より${Math.abs(h)}時間${h < 0 ? 'おそい' : 'はやい'}（冬）` } } },
 }
 
+// 7章・8章の道具：端子の形がバラバラ。使う前に、合うアダプタに差しかえる（9章でUSB-Cにそろう）
+const DEVS = {
+  レート: { shape: '■', name: 'レート表アプリ', body: () => rateTable() },
+  電卓: { shape: '●', name: '電卓（借りもの）', body: () => calcBody() },
+  都市: { shape: '▲', name: '5都市の費用アプリ', body: () => cityTable() },
+}
+const ADAPTERS = ['●', '■', '▲', '★']
+const calcBody = () => `<div class="how">書き方：<b>1286 * 152</b>　（半角・カンマなし・記号は + - * /・計算は1回ずつ）</div>
+    <div class="row"><input id="cin" autocomplete="off" inputmode="text" placeholder="例：1286 * 152"><button class="btn" id="crun">＝</button></div>
+    <div class="log" id="clog"></div>`
+
 // ───────── この端末の記録 ─────────
 const KEY = 'jusshukan-sheet2'
 const st = JSON.parse(localStorage.getItem(KEY) || '{}')
 st.id = st.id || Math.random().toString(36).slice(2, 10)
-st.start = st.start || {}; st.done = st.done || {}; st.open = st.open || {}; st.log = st.log || {}; st.rev = st.rev || {}
+st.start = st.start || {}; st.plug = st.plug || {}; st.swaps = st.swaps || {}; st.done = st.done || {}; st.open = st.open || {}; st.log = st.log || {}; st.rev = st.rev || {}
 st.role = st.role || 'ABC'[Math.floor(Math.random() * 3)]
 const save = () => localStorage.setItem(KEY, JSON.stringify(st))
 save()
@@ -269,13 +296,22 @@ function toolsHtml(c, k) {
   }
   if (c.task) h += `<div class="box"><div class="h">${k == 11 ? '問題' : '課題'}</div><div class="info">${c.task}</div></div>`
   if (c.cities) h += `<div class="box"><div class="h">5都市の1か月の費用</div>${cityTable()}</div>`
+  if (c.ports) {
+    const on = st.plug[k]
+    h += `<div class="port"><span>差しこみ口：<b>${on ? `${DEVS[on].shape} ${DEVS[on].name}` : '空き'}</b></span><span>差しかえ ${st.swaps[k] || 0}回</span></div>`
+    h += c.ports.map(d => {
+      const v = DEVS[d]
+      return d === on
+        ? `<div class="box tool dev"><div class="h">${v.shape} ${v.name}</div><div class="plugged">つながっている</div>${v.body()}</div>`
+        : `<div class="box dev off"><div class="h">${v.shape} ${v.name}</div><div class="unplug">端子の形は <span class="shape">${v.shape}</span>。いまは、つながっていない</div>
+           <button class="btn sub swap" data-d="${d}">差しかえて使う</button><div class="adp" id="adp-${d}"></div></div>`
+    }).join('')
+  }
   if ((c.tools || []).includes('doc')) h += `<div class="box"><div class="h">資料：レート表</div>${rateTable()}</div>`
-  if ((c.tools || []).includes('calc')) h += `<div class="box tool"><div class="h">電卓（借りもの）</div>
-    <div class="how">書き方：<b>1286 * 152</b>　（半角・カンマなし・記号は + - * /・計算は1回ずつ）</div>
-    <div class="row"><input id="cin" autocomplete="off" inputmode="text" placeholder="例：1286 * 152"><button class="btn" id="crun">＝</button></div>
-    <div class="log" id="clog"></div></div>`
+  if ((c.tools || []).includes('calc')) h += `<div class="box tool"><div class="h">電卓（借りもの）</div>${calcBody()}</div>`
   if ((c.tools || []).includes('box')) h += `<div class="box tool"><div class="h">道具箱</div>
-    <div class="chips">${Object.keys(BOX).map(n => `<button data-t="${n}" class="${n === tool ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="usb">どの道具も、端子は USB-C。差しかえなしで、押せばすぐ使える</div>
+    <div class="chips">${Object.keys(BOX).map(n => `<button data-t="${n}" class="${n === tool ? 'on' : ''}">${n}<small>USB-C</small></button>`).join('')}</div>
     <div class="how" id="bhow">${BOX[tool].how}</div>
     <div class="row"><input id="cin" autocomplete="off" placeholder="入れる"><button class="btn" id="crun">実行</button></div>
     <div class="log" id="clog"></div></div>`
@@ -309,6 +345,33 @@ function wireTools(c, k) {
   }))
   drawLog()
 }
+// 差しかえ：合うアダプタを選ぶ → 2秒待つ → つながる（前の道具は外れる）
+function wirePorts(c, k) {
+  if (!c.ports) return
+  document.querySelectorAll('.swap').forEach(b => (b.onclick = () => {
+    document.querySelectorAll('.adp').forEach(x => (x.innerHTML = ''))
+    document.querySelectorAll('.swap').forEach(x => (x.style.display = ''))
+    b.style.display = 'none'
+    const d = b.dataset.d, box = document.getElementById('adp-' + d)
+    const opts = ADAPTERS.slice().sort(() => Math.random() - 0.5)
+    box.innerHTML = `<div class="k">合うアダプタを選ぶ</div><div class="row">${opts.map(o => `<button data-o="${o}">${o}</button>`).join('')}</div><div id="adpm-${d}"></div>`
+    box.querySelectorAll('button').forEach(o => (o.onclick = () => {
+      if (o.dataset.o !== DEVS[d].shape) {
+        o.classList.add('ng'); o.disabled = true
+        document.getElementById('adpm-' + d).innerHTML = '<div class="msg">形が合わない……</div>'
+        return
+      }
+      box.innerHTML = `<div class="k">差しかえ中……</div><div class="wait"><i></i></div>`
+      requestAnimationFrame(() => requestAnimationFrame(() => (box.querySelector('.wait i').style.width = '100%')))
+      setTimeout(() => { st.plug[k] = d; st.swaps[k] = (st.swaps[k] || 0) + 1; save(); if (cur === k && !st.done[k]) refreshTools(c, k) }, 2000)
+    }))
+  }))
+}
+function refreshTools(c, k) {
+  const el = document.getElementById('tools')
+  if (!el) return
+  el.innerHTML = toolsHtml(c, k); wireTools(c, k); wirePorts(c, k)
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
 function draw() {
@@ -320,7 +383,7 @@ function draw() {
   let h = head(c, cur)
   if (c.examples) h += `<div class="box"><div class="h">例題（先輩の答案）</div><div class="ex">${c.examples.join('<br>')}</div></div>`
   if (c.worked) h += `<div class="box"><div class="h">例題（途中の式つき）</div><div class="ex"><small>${c.worked.p}</small><span class="st">${c.worked.steps.join('<br>')}</span><br>答え ${c.worked.a}</div></div>`
-  h += toolsHtml(c, cur)
+  h += `<div id="tools">${toolsHtml(c, cur)}</div>`
   const saved = st.draft?.[cur] || []
   h += c.qs.map((q, n) => `<div class="q"><div class="no">問${n + 1}</div><div class="p ${q.word ? 'word' : ''}">${q.p}${q.word ? '' : ' ＝ ？'}</div>
     <input inputmode="numeric" autocomplete="off" id="a${n}" placeholder="答え" value="${esc(saved[n] || '')}">${q.unit ? `<div class="unit">単位：${q.unit}（数字だけでよい）</div>` : ''}</div>`).join('')
@@ -328,7 +391,7 @@ function draw() {
   h += `<button class="btn" id="send">答えを送る</button>`
   h += tipsList()
   main.innerHTML = h
-  wireTools(c, cur)
+  wireTools(c, cur); wirePorts(c, cur)
   const vals = () => c.qs.map((q, n) => document.getElementById('a' + n).value)
   c.qs.forEach((q, n) => (document.getElementById('a' + n).oninput = () => { (st.draft = st.draft || {})[cur] = vals(); save() }))
   if (c.review) document.getElementById('rev').onclick = () => {
