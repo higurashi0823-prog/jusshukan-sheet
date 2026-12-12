@@ -62,6 +62,14 @@ input:focus{outline:none;border-color:var(--or)}
 .usb{font-size:12px;font-weight:900;color:var(--gr);margin:-2px 0 8px}
 .chips button small{font-size:9px;margin-left:4px;color:var(--gr)}
 .chips button.on small{color:var(--yl)}
+.kp .disp{background:#1E2A4A;color:#fff;border-radius:10px;padding:8px 12px;font:900 24px 'M PLUS Rounded 1c';text-align:right;min-height:48px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kp .disp.err{color:#FFB3B8;font-size:14px;text-align:left}
+.kp .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.kp .keys button{padding:12px 0;font:900 22px 'M PLUS Rounded 1c';background:#fff;color:var(--nv);border:2px solid var(--nv);border-radius:10px;box-shadow:0 3px 0 rgba(36,48,94,.25)}
+.kp .keys button:active{transform:translateY(2px);box-shadow:none}
+.kp .keys .op{background:#FFF0E6;color:var(--or2)}
+.kp .keys .eq{grid-column:1/-1;background:var(--or);color:#fff;font-size:20px}
+.kp .keys .cl{background:#F2F4F8;font-size:16px}
 #timer{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--nv);color:#fff;border:3px solid var(--or);border-radius:30px;padding:6px 18px;font:900 18px 'M PLUS Rounded 1c';font-variant-numeric:tabular-nums;z-index:9;box-shadow:0 4px 0 rgba(0,0,0,.2);display:none}
 #timer.low{background:var(--rd);border-color:#fff;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.75}}
@@ -156,7 +164,7 @@ const CH = {
       { p: '航空券は1,286ドル。何円？', a: 195472, unit: '円', word: true }],
     tip: ['資料を引く', '知らないことは、その場で資料を見る。どの行を使うかも大事。'] },
   5: { title: '電卓', code: 'でんたく', lead: '電卓を使えます。ただし、決まった書き方でしか動きません。',
-    rules: ['数字は半角、カンマなし', '記号は + - * / のどれか', '1回に計算できるのは1つだけ'], tools: ['doc', 'calc'],
+    rules: ['ボタンで「数 記号 数」の順に打って ＝', '記号は + − * / （× や ÷ のボタンはない）', '1回に計算できるのは1つだけ'], tools: ['doc', 'calc'],
     qs: [{ p: '航空券は1,286ドル。何円？', a: 195472, unit: '円', word: true },
       { p: '教科書を4冊買う。1冊85ユーロ。何円？', a: 55760, unit: '円', word: true },
       { p: '航空券（1,286ドル）と教科書（4冊で340ユーロ）。あわせて何円？', a: 251232, unit: '円', word: true }],
@@ -212,7 +220,7 @@ const ROLES = {
 // 電卓：「数 記号 数」だけ。カンマ・全角・×÷・2回以上の計算はエラー（決まった形で頼む）
 function calc(src) {
   const m = String(src).match(/^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)\s*$/)
-  if (!m) return { ng: '書き方がちがいます。例：1286 * 152（半角・カンマなし・記号は + - * /・計算は1回ずつ）' }
+  if (!m) return { ng: '書き方がちがいます。「数 記号 数」の形で、計算は1回ずつ（例：1286 * 152）' }
   const a = +m[1], b = +m[3]
   const v = m[2] === '+' ? a + b : m[2] === '-' ? a - b : m[2] === '*' ? a * b : b === 0 ? NaN : a / b
   if (!isFinite(v)) return { ng: '0では割れません' }
@@ -222,7 +230,7 @@ const TZ = { ボストン: -14, ダブリン: -9, マンチェスター: -9, メ
 // 道具箱：どの道具も「選ぶ → 入れる → 結果」の同じ形
 const BOX = {
   レート: { how: '通貨の名前を入れる（例：ドル）', run: x => { const r = RATES.find(r => r[0] === x.trim()); return r ? { ok: `1${r[0]}＝${r[2]}円（今日）` } : { ng: `わかる通貨：${RATES.map(r => r[0]).join('・')}` } } },
-  電卓: { how: '式を1つ入れる（例：1286 * 152）', run: calc },
+  電卓: { how: 'ボタンで「数 記号 数」を打って ＝', run: calc },
   日数: { how: '「出発日 帰る日」を入れる（例：9/1 6/30）。両方の日も数える', run: x => {
     const m = x.trim().match(/^(\d{1,2})\/(\d{1,2})\s+(\d{1,2})\/(\d{1,2})$/)
     if (!m) return { ng: '書き方：9/1 6/30（月/日 を2つ、空白で区切る）' }
@@ -241,8 +249,10 @@ const DEVS = {
   都市: { shape: '▲', name: '5都市の費用アプリ', body: () => cityTable() },
 }
 const ADAPTERS = ['●', '■', '▲', '★']
-const calcBody = () => `<div class="how">書き方：<b>1286 * 152</b>　（半角・カンマなし・記号は + - * /・計算は1回ずつ）</div>
-    <div class="row"><input id="cin" autocomplete="off" inputmode="text" placeholder="例：1286 * 152"><button class="btn" id="crun">＝</button></div>
+// 電卓：ボタン式。「数 記号 数」を打って ＝。1回に1つだけ（2つ以上つなげると、書き方エラー）
+const calcBody = () => `<div class="kp"><div class="disp" id="kdisp">0</div><div class="keys">
+    ${['7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', 'C', '0', '⌫', '+'].map(x => `<button data-k="${x}" class="${'+-*/'.includes(x) ? 'op' : 'C⌫'.includes(x) ? 'cl' : ''}">${x === '-' ? '−' : x}</button>`).join('')}
+    <button data-k="=" class="eq">＝　頼む</button></div></div>
     <div class="log" id="clog"></div>`
 
 // ───────── この端末の記録 ─────────
@@ -313,38 +323,60 @@ function toolsHtml(c, k) {
     <div class="usb">どの道具も、端子は USB-C。差しかえなしで、押せばすぐ使える</div>
     <div class="chips">${Object.keys(BOX).map(n => `<button data-t="${n}" class="${n === tool ? 'on' : ''}">${n}<small>USB-C</small></button>`).join('')}</div>
     <div class="how" id="bhow">${BOX[tool].how}</div>
-    <div class="row"><input id="cin" autocomplete="off" placeholder="入れる"><button class="btn" id="crun">実行</button></div>
-    <div class="log" id="clog"></div></div>`
+    ${tool === '電卓' ? calcBody() : '<div class="row"><input id="cin" autocomplete="off" placeholder="入れる"><button class="btn" id="crun">実行</button></div><div class="log" id="clog"></div>'}</div>`
   return h
 }
 
+let kexpr = ''
 function wireTools(c, k) {
-  const inp = document.getElementById('cin')
-  if (!inp) return
+  const clog = document.getElementById('clog')
+  if (!clog) return
   const box = (c.tools || []).includes('box')
   const log = st.log[k] = st.log[k] || []
   const drawLog = () => {
-    const el = document.getElementById('clog')
     const list = c.log || box ? log : log.slice(-3)
-    el.innerHTML = (c.log && log.length ? `<div><b>試した記録（${log.length}回）</b></div>` : '') +
+    clog.innerHTML = (c.log && log.length ? `<div><b>試した記録（${log.length}回）</b></div>` : '') +
       list.slice().reverse().map(e => `<div class="${e.ng ? 'ng' : 'ok'}">${box ? `［${e.t}］` : ''}${esc(e.in)}　→　${e.ng ? esc(e.ng) : `<b>${esc(e.ok)}</b>`}</div>`).join('')
   }
-  const run = () => {
-    if (!inp.value.trim()) return
-    const r = box ? BOX[tool].run(inp.value) : calc(inp.value)
-    log.push({ t: tool, in: inp.value, ...r }); save(); drawLog()
-    if (r.ok) inp.value = ''
+  const record = (t, input, r) => { log.push({ t, in: input, ...r }); save(); drawLog() }
+  // ボタン式の電卓
+  const disp = document.getElementById('kdisp')
+  if (disp) {
+    kexpr = ''
+    let fresh = false // ＝のあと：数字を押すと新しく、記号を押すと答えの続きから
+    const show = (err) => { disp.className = 'disp' + (err ? ' err' : ''); disp.textContent = err || kexpr.replace(/([+\-*/])/g, (m, o, i) => (i === 0 ? o : ` ${o === '-' ? '−' : o} `)) || '0' }
+    show()
+    document.querySelectorAll('.kp button').forEach(b => (b.onclick = () => {
+      const x = b.dataset.k
+      if (x === 'C') { kexpr = ''; fresh = false }
+      else if (x === '⌫') { kexpr = kexpr.slice(0, -1); fresh = false }
+      else if (x === '=') {
+        if (!kexpr) return
+        const r = calc(kexpr)
+        record('電卓', kexpr.replace(/(.)([+\-*/])/g, '$1 $2 '), r)
+        if (r.ok) { kexpr = r.ok; fresh = true } else { kexpr = ''; return show('書き方エラー：計算は1回に1つだけ。打ち直してください') }
+      }
+      else if ('+-*/'.includes(x)) { if (!kexpr && x !== '-') return; kexpr = /[+\-*/]$/.test(kexpr) ? kexpr.slice(0, -1) + x : kexpr + x; fresh = false }
+      else { if (fresh) kexpr = ''; fresh = false; if (kexpr.length < 24) kexpr += x }
+      show()
+    }))
   }
-  document.getElementById('crun').onclick = run
-  inp.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) run() }
-  document.querySelectorAll('.chips button').forEach(b => (b.onclick = () => {
-    tool = b.dataset.t
-    document.querySelectorAll('.chips button').forEach(x => x.classList.toggle('on', x === b))
-    document.getElementById('bhow').textContent = BOX[tool].how
-    inp.focus()
-  }))
+  // 道具箱の、電卓以外の道具（入力欄）
+  const inp = document.getElementById('cin')
+  if (inp) {
+    const run = () => {
+      if (!inp.value.trim()) return
+      const r = BOX[tool].run(inp.value)
+      record(tool, inp.value, r)
+      if (r.ok) inp.value = ''
+    }
+    document.getElementById('crun').onclick = run
+    inp.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) run() }
+  }
+  document.querySelectorAll('.chips button').forEach(b => (b.onclick = () => { tool = b.dataset.t; refreshTools(c, k) }))
   drawLog()
 }
+
 // 差しかえ：合うアダプタを選ぶ → 2秒待つ → つながる（前の道具は外れる）
 function wirePorts(c, k) {
   if (!c.ports) return
